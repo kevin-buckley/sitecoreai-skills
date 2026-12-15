@@ -10,7 +10,7 @@ exists.
 > Experience Edge, Content SDK, Headless SXA, the `dotnet sitecore` CLI — as they are. Every
 > description also carries "XM Cloud" so the skills still match if you or your team still say it.
 
-26 skills, conforming to the [Agent Skills specification](https://agentskills.io/specification).
+27 skills, conforming to the [Agent Skills specification](https://agentskills.io/specification).
 They work in any skills-compatible agent: Claude Code, Claude, Cursor, Copilot, Codex, Gemini CLI,
 OpenCode, Goose, and [others](https://agentskills.io/clients).
 
@@ -59,7 +59,7 @@ Use this when you want a subset, a symlinked working copy, or an agent `gh skill
 git clone https://github.com/kevin-buckley/sitecoreai-skills.git
 cd sitecoreai-skills
 
-./scripts/install.sh                                   # all 26 -> ~/.claude/skills
+./scripts/install.sh                                   # all 27 -> ~/.claude/skills
 ./scripts/install.sh --dest ~/.agents/skills           # somewhere else
 ./scripts/install.sh --category migration              # one category
 ./scripts/install.sh --only sitecoreai-page-design-setup
@@ -92,7 +92,7 @@ the path for you.
 ### Do you need a subset?
 
 Less than you would think. Agents load only each skill's `name` and `description` at startup —
-roughly 2-3k tokens for all 26 — and read a full `SKILL.md` only when a task matches. Install
+roughly 2-3k tokens for all 27 — and read a full `SKILL.md` only when a task matches. Install
 everything unless you have a specific reason not to.
 
 ## How they activate
@@ -124,6 +124,7 @@ migration skills and covers which XP features have no SitecoreAI equivalent at a
 | Skill | Covers |
 | --- | --- |
 | [`sitecoreai-page-design-setup`](skills/sitecoreai-page-design-setup/SKILL.md) | Page Designs, Partial Designs, TemplatesMapping encoding, `p:before` / `p:after` positioning, headless placeholder keys. The platform quirks that burn the most time. Useful during a migration and long after one. |
+| [`sitecoreai-page-builder-deep-link`](skills/sitecoreai-page-builder-deep-link/SKILL.md) | Sitecore MarketingIQ Open in Page Builder: build a direct editor link for a known page using its tenant, organization, item ID, site, language, and version. |
 
 ### Project review — auditing a SitecoreAI build
 
