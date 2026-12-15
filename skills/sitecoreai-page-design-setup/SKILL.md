@@ -21,6 +21,8 @@ metadata:
 
 # Page Design & Partial Design Setup
 
+Before using Sitecore tools, follow `sitecoreai-tooling-router` for MarketingIQ-first routing and capability checks.
+
 Use this skill when binding templates to Page Designs, composing Partial Designs, or positioning renderings in a Headless SXA site. These are the non-obvious SitecoreAI platform behaviors that repeatedly burn time.
 
 ## Mental Model

@@ -18,6 +18,8 @@ metadata:
 
 # SXA Multisite & Content Sharing
 
+Before using Sitecore tools, follow `sitecoreai-tooling-router` for MarketingIQ-first routing and capability checks.
+
 Use this skill to audit multisite architecture and content sharing in a SitecoreAI SXA Headless project.
 
 ## Checks

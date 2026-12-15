@@ -18,6 +18,8 @@ metadata:
 
 # Frontend Performance
 
+Before using Sitecore tools, follow `sitecoreai-tooling-router` for MarketingIQ-first routing and capability checks.
+
 Use this skill to audit frontend performance in a SitecoreAI Content SDK rendering host.
 
 ## Checks — Page Load

@@ -19,6 +19,8 @@ metadata:
 
 # Content Migration
 
+Before using Sitecore tools, follow `sitecoreai-tooling-router` for MarketingIQ-first routing and capability checks.
+
 Use this skill when the task is about moving authored content from XP into the rebuilt SitecoreAI model.
 
 ## Non-Negotiable Rules
@@ -85,7 +87,7 @@ dotnet sitecore ser pull -i "<site>-content"
 ```
 
 Rules of thumb:
-- Do not hand-author YAML stubs for new items. Create via MCP (`run-powershell-script`, authoring GraphQL) or the authoring UI, then pull.
+- Do not hand-author YAML stubs for new items. Use MarketingIQ for supported page operations, marketer for content operations MarketingIQ lacks, or the authoring UI, then pull. Arbitrary Authoring GraphQL or SPE requires a separate integration; do not assume a `run-powershell-script` tool exists.
 - `dotnet sitecore ser push` from the **content root** is the standard path for moving authored content into SitecoreAI. From the **authoring root**, push is reserved for restoring already-serialized items from source control — not for creating new authoring items.
 - Run `ser pull` immediately after a content change so the committed YAML stays in lockstep with CM state. Drift between CM and serialized YAML is painful to untangle.
 - Module IDs follow `<site>-content` / `<site>-global-content` for content modules. See `sitecoreai-migration-playbook` for the full naming convention.

@@ -19,6 +19,8 @@ metadata:
 
 # Solution Code
 
+Before using Sitecore tools, follow `sitecoreai-tooling-router` for MarketingIQ-first routing and capability checks.
+
 Use this skill to audit solution code quality in a SitecoreAI Content SDK rendering host project.
 
 ## Checks — Hard-coded Values

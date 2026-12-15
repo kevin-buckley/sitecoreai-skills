@@ -19,6 +19,8 @@ metadata:
 
 # Code Migration
 
+Before using Sitecore tools, follow `sitecoreai-tooling-router` for MarketingIQ-first routing and capability checks.
+
 Use this skill when the task is about moving implementation logic from the XP solution into the SitecoreAI rendering host and supporting services.
 
 ## Code Classification

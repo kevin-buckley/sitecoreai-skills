@@ -21,6 +21,8 @@ metadata:
 
 # Workflow
 
+Before using Sitecore tools, follow `sitecoreai-tooling-router` for MarketingIQ-first routing and capability checks.
+
 Use this skill to audit workflow configuration in a SitecoreAI SXA Headless project.
 
 ## Checks
@@ -77,6 +79,12 @@ Two fields carry this, both on the item:
 
 - `__Workflow` — which workflow the item is in. Empty means no workflow gate applies.
 - `__Workflow state` — the state it currently sits in.
+
+MarketingIQ page lookup may omit workflow and system fields. When it cannot supply the needed
+workflow information, use marketer's raw item lookup and inspect
+`workflow.workflowState.final` and `displayName`. A missing workflow field in a page response
+does not establish that no workflow gate applies. If neither tool provides the full publishing
+restrictions, use the authoring UI or a separately connected Authoring API and report the gap.
 
 Being in the *last* state is not the same as being in a **final** state. "Final" is a checkbox on
 the workflow state item itself. A workflow whose approved state does not have that box ticked will

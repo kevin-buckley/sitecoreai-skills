@@ -18,6 +18,8 @@ metadata:
 
 # Headless Configuration
 
+Before using Sitecore tools, follow `sitecoreai-tooling-router` for MarketingIQ-first routing and capability checks.
+
 Use this skill to audit headless/Content SDK rendering host configuration in a SitecoreAI project.
 
 ## Checks
@@ -54,9 +56,9 @@ Use this skill to audit headless/Content SDK rendering host configuration in a S
 
 ### Sitecore NPM Packages
 **Severity:** Minor
-**What to verify:** All `@sitecore-content-sdk/*` (or legacy `@sitecore-jss/*`) packages are at consistent, supported versions. No mismatched versions across packages.
+**What to verify:** Installed `@sitecore-content-sdk/*` (or legacy `@sitecore-jss/*`) packages satisfy their declared peer dependencies and supported compatibility requirements. Independently versioned SDK modules need not share one version.
 **Issue indicators:** Mixed package versions causing type mismatches or runtime errors, outdated packages missing security fixes or features.
-**Recommendation:** Keep all Sitecore SDK packages at the same major.minor version. Update regularly and test after version bumps.
+**Recommendation:** Check the installed packages' peer dependency ranges and relevant release guidance rather than forcing every SDK module to the same major.minor version. Update regularly and test after version bumps.
 
 ## References
 

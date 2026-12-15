@@ -19,6 +19,8 @@ metadata:
 
 # Component Migration
 
+Before using Sitecore tools, follow `sitecoreai-tooling-router` for MarketingIQ-first routing and capability checks.
+
 Use this skill when the task is about rebuilding an XP rendering as a Content SDK component in SitecoreAI.
 
 ## Non-Negotiable Rules
@@ -26,7 +28,7 @@ Use this skill when the task is about rebuilding an XP rendering as a Content SD
 1. Rebuild components for React and Content SDK. Do not port MVC views, Razor files, or SXA rendering variants line by line.
 2. Rebuild datasource definitions and rendering setup in SitecoreAI. Do not copy rendering items or GUIDs directly.
 3. Keep authoring shape and rendering code aligned, but do not let old implementation constraints dictate the new UI architecture.
-4. Create new renderings and datasource templates in SitecoreAI via MCP tooling (authoring GraphQL or SPE remoting), not by hand-authored YAML. Use `dotnet sitecore ser pull` only to export already-created items to source control.
+4. Create rendering definitions and datasource content types through the developer MCP where supported. Use the authoring UI or a separately connected Authoring GraphQL/SPE integration for unsupported setup; the three SitecoreAI MCP servers do not imply arbitrary GraphQL or SPE access. Do not hand-author YAML. Use `dotnet sitecore ser pull` only to export already-created items to source control.
 
 ## Primary Goal
 

@@ -18,6 +18,8 @@ metadata:
 
 # Data Templates
 
+Before using Sitecore tools, follow `sitecoreai-tooling-router` for MarketingIQ-first routing and capability checks.
+
 Use this skill to audit data template design in a SitecoreAI SXA Headless project.
 
 ## Checks
@@ -74,7 +76,7 @@ Use this skill to audit data template design in a SitecoreAI SXA Headless projec
 
 ### Standard Values
 **Severity:** Minor
-**What to verify:** Every template has Standard Values defined. Default field values, insert options, and presentation are configured on Standard Values rather than individually on items.
+**What to verify:** Every template has Standard Values defined. Default field values and insert options are configured on Standard Values rather than individually on items. For presentation, use the Page Design checks below instead.
 **Issue indicators:** Templates missing Standard Values items, defaults applied inconsistently per-item.
 **Recommendation:** Create Standard Values for all templates. Set sensible defaults, workflow initial state, and insert options there.
 

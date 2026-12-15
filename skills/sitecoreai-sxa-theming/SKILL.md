@@ -17,6 +17,8 @@ metadata:
 
 # SXA Theming
 
+Before using Sitecore tools, follow `sitecoreai-tooling-router` for MarketingIQ-first routing and capability checks.
+
 Use this skill to audit SXA theming practices in a SitecoreAI SXA Headless project.
 
 ## Checks

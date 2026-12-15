@@ -19,6 +19,8 @@ metadata:
 
 # Headless Editor Experience
 
+Before using Sitecore tools, follow `sitecoreai-tooling-router` for MarketingIQ-first routing and capability checks.
+
 Use this skill to audit editor experience support in a SitecoreAI Content SDK rendering host.
 
 ## Checks

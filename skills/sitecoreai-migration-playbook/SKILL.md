@@ -21,6 +21,8 @@ metadata:
 
 # Migration Playbook
 
+Before using Sitecore tools, follow `sitecoreai-tooling-router` for MarketingIQ-first routing and capability checks.
+
 Use this skill first when the task spans multiple migration areas or when you need an overall XP to SitecoreAI migration plan.
 
 ## Environment Mapping
@@ -32,6 +34,10 @@ something concrete to point at:
 - **SitecoreAI target environment** — the MCP server and CM hostname for the target.
 - **XP source project** — the solution being migrated from.
 - **SitecoreAI target project** — the repo being migrated into.
+
+The marketer, developer and MarketingIQ MCP servers target SitecoreAI, not the XP source.
+Identify a separate source connection before marking inspection or parity checks complete.
+Do not assume these target servers expose arbitrary SPE or Authoring GraphQL operations.
 
 For a fully worked example of these four roles, see
 [references/reference-repo-layout.md](references/reference-repo-layout.md).

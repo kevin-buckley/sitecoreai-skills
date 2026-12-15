@@ -16,6 +16,8 @@ metadata:
 
 # Page Builder Deep Links
 
+Before using Sitecore tools, follow `sitecoreai-tooling-router` for MarketingIQ-first routing and capability checks.
+
 Generate a direct link to open a known SitecoreAI page in the Page Builder editor. This is a
 navigation link, not a public-site preview URL and not an instruction to change or publish content.
 
@@ -30,10 +32,15 @@ target-specific values from an example link:
    for `organization` and `tenant.name` for `tenantName`.
 3. Fetch `/sites/lookup` for the exact target site and language. Use `site.name` for `sc_site` and
    `site.id` to scope the page lookup. Match the requested site exactly; do not confuse names such
-   as `solterra` and `solterra2`.
+   as `example-site` and `example-site-2`.
 4. Fetch `/pages/lookup` for the target page in that site and language. Use `page.pageRef` (or
    `page.pageId`, if returned) for `sc_itemid`, `page.language` for `sc_lang`, and the numeric
    `page.version` for `sc_version`.
+
+Require a `resolved` domain status from each lookup; HTTP 200 alone is insufficient. Stop for
+blocked, conflict or requires-input outcomes rather than constructing a partial link. A null
+layout or false content-editing capability does not prevent navigation-link construction when
+all six target values resolve, but it does not prove the page will render in the editor.
 
 Verify that all returned values belong to the same tenant, site, page, and language before making
 the link. If the requested page or site is ambiguous, ask which one the user means. If MarketingIQ

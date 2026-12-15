@@ -10,7 +10,7 @@ exists.
 > Experience Edge, Content SDK, Headless SXA, the `dotnet sitecore` CLI — as they are. Every
 > description also carries "XM Cloud" so the skills still match if you or your team still say it.
 
-27 skills, conforming to the [Agent Skills specification](https://agentskills.io/specification).
+31 skills, conforming to the [Agent Skills specification](https://agentskills.io/specification).
 They work in any skills-compatible agent: Claude Code, Claude, Cursor, Copilot, Codex, Gemini CLI,
 OpenCode, Goose, and [others](https://agentskills.io/clients).
 
@@ -59,7 +59,7 @@ Use this when you want a subset, a symlinked working copy, or an agent `gh skill
 git clone https://github.com/kevin-buckley/sitecoreai-skills.git
 cd sitecoreai-skills
 
-./scripts/install.sh                                   # all 27 -> ~/.claude/skills
+./scripts/install.sh                                   # all 31 -> ~/.claude/skills
 ./scripts/install.sh --dest ~/.agents/skills           # somewhere else
 ./scripts/install.sh --category migration              # one category
 ./scripts/install.sh --only sitecoreai-page-design-setup
@@ -92,7 +92,7 @@ the path for you.
 ### Do you need a subset?
 
 Less than you would think. Agents load only each skill's `name` and `description` at startup —
-roughly 2-3k tokens for all 27 — and read a full `SKILL.md` only when a task matches. Install
+roughly 2-3k tokens for all 31 — and read a full `SKILL.md` only when a task matches. Install
 everything unless you have a specific reason not to.
 
 ## How they activate
@@ -105,6 +105,38 @@ itself. "Our page designs aren't applying to the Sub Page template" pulls in
 
 `sitecoreai-migration-playbook` is the entry point for migration work — it routes to the focused
 migration skills and covers which XP features have no SitecoreAI equivalent at all.
+
+## MCP servers and CLI
+
+Install the skills and connect tools separately; installing this catalog does not configure MCP
+authentication or install the Sitecore CLI. Start with
+[`sitecoreai-tooling-router`](skills/sitecoreai-tooling-router/SKILL.md) before using Sitecore tools.
+Include it when installing a subset of skills.
+
+| Surface | Use |
+| --- | --- |
+| MarketingIQ MCP | First choice for supported site/page reads, page content and layout changes, briefs, campaigns, assets and analytics. |
+| Marketer MCP | Capabilities not covered by MarketingIQ, including raw-item/workflow reads and supported authoring operations. |
+| Developer MCP | Content types, field validation rules and component definitions. |
+| Sitecore CLI | Serialization and cloud project/environment operations. |
+
+**When marketer and MarketingIQ overlap, use MarketingIQ.** Discover current operations and request
+schemas instead of assuming tool names or capabilities. Server aliases differ between agents.
+Migration skills additionally require a separately identified XP source; these three MCP servers
+do not provide that connection.
+
+Run CLI commands from the directory containing the intended `sitecore.json` (not necessarily the
+repository root). If `cloud` is unrecognized, resolve the configuration/plugins before logging in.
+Then use `dotnet sitecore cloud login` for cloud authentication. Serialization has its own target
+connection; confirm it before any write.
+
+### What validation proves
+
+`npm run validate` checks every skill's structure, local file references and packaging manifests.
+It does not run migration or authoring workflows. The tooling router includes a read-only smoke
+test checklist. Report sampled reads separately from end-to-end tests, and identify missing XP,
+browser, administrative or write-test prerequisites explicitly. Never publish tenant-specific test
+data, generated editor links or credentials with the public skills.
 
 ## Catalog
 
@@ -124,12 +156,16 @@ migration skills and covers which XP features have no SitecoreAI equivalent at a
 | Skill | Covers |
 | --- | --- |
 | [`sitecoreai-page-design-setup`](skills/sitecoreai-page-design-setup/SKILL.md) | Page Designs, Partial Designs, TemplatesMapping encoding, `p:before` / `p:after` positioning, headless placeholder keys. The platform quirks that burn the most time. Useful during a migration and long after one. |
+| [`sitecoreai-tooling-router`](skills/sitecoreai-tooling-router/SKILL.md) | Choose between the MarketingIQ, marketer, and developer MCP servers and the Sitecore CLI; MarketingIQ wins when it overlaps with marketer. |
 | [`sitecoreai-page-builder-deep-link`](skills/sitecoreai-page-builder-deep-link/SKILL.md) | Sitecore MarketingIQ Open in Page Builder: build a direct editor link for a known page using its tenant, organization, item ID, site, language, and version. |
+| [`sitecoreai-article-authoring`](skills/sitecoreai-article-authoring/SKILL.md) | Create or revise articles using discovered page types and fields, scoped media, explicit plan approval, and read-back verification. |
+| [`sitecoreai-content-sdk-upgrade`](skills/sitecoreai-content-sdk-upgrade/SKILL.md) | Rehearse or implement a single-starter SDK upgrade using actual peer/runtime requirements, safe baseline checks, the complete build, and editor regressions. |
 
 ### Project review — auditing a SitecoreAI build
 
 | Skill | Covers |
 | --- | --- |
+| [`sitecoreai-deployment-triage`](skills/sitecoreai-deployment-triage/SKILL.md) | Diagnose Sitecore Deploy or Vercel failures by the correct host, deployment and stage without automatically redeploying or relinking. |
 | [`sitecoreai-content-items`](skills/sitecoreai-content-items/SKILL.md) | Content hierarchy, items per node, version accumulation, broken links, validation rules, aliases and redirects. |
 | [`sitecoreai-data-templates`](skills/sitecoreai-data-templates/SKILL.md) | Template naming, inheritance, duplicate fields, standard values, insert options, field sources, RTE profiles. |
 | [`sitecoreai-media`](skills/sitecoreai-media/SKILL.md) | Media library storage, folder hierarchy, naming conventions, upload defaults. |

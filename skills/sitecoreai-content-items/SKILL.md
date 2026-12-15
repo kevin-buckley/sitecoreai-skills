@@ -19,6 +19,8 @@ metadata:
 
 # Content Items
 
+Before using Sitecore tools, follow `sitecoreai-tooling-router` for MarketingIQ-first routing and capability checks.
+
 Use this skill to audit content item structure and hygiene in a SitecoreAI SXA Headless project.
 
 ## Checks

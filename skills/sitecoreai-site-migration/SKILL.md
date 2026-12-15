@@ -22,6 +22,8 @@ metadata:
 
 # Site Migration
 
+Before using Sitecore tools, follow `sitecoreai-tooling-router` for MarketingIQ-first routing and capability checks.
+
 Use this skill when the task is about moving site-level structure from XP into SitecoreAI.
 
 ## Non-Negotiable Rules

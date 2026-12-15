@@ -18,6 +18,8 @@ metadata:
 
 # SXA Datasources & Media
 
+Before using Sitecore tools, follow `sitecoreai-tooling-router` for MarketingIQ-first routing and capability checks.
+
 Use this skill to audit datasource and media organization in a SitecoreAI SXA Headless project.
 
 ## Checks

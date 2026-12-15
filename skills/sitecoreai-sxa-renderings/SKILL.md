@@ -19,6 +19,8 @@ metadata:
 
 # SXA Renderings & Development
 
+Before using Sitecore tools, follow `sitecoreai-tooling-router` for MarketingIQ-first routing and capability checks.
+
 Use this skill to audit rendering usage, rendering variants, and development practices in a SitecoreAI SXA Headless project.
 
 ## Checks — Rendering Usage

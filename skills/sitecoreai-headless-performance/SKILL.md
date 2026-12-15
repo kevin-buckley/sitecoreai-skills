@@ -17,6 +17,8 @@ metadata:
 
 # Headless Performance & Scaling
 
+Before using Sitecore tools, follow `sitecoreai-tooling-router` for MarketingIQ-first routing and capability checks.
+
 Use this skill to audit rendering host performance in a SitecoreAI SXA Headless project.
 
 ## Checks
@@ -25,7 +27,7 @@ Use this skill to audit rendering host performance in a SitecoreAI SXA Headless 
 **Severity:** Minor
 **What to verify:** The rendering host uses appropriate caching strategies — ISR (Incremental Static Regeneration) for stable content, SSR for dynamic/personalized content, static generation where possible.
 **Issue indicators:** All pages SSR'd on every request with no caching, high Time to First Byte (TTFB), redundant Edge queries on every page load.
-**Recommendation:** Use Next.js ISR for content pages with a reasonable revalidation interval. Use `getStaticPaths` for known pages. Only use full SSR for pages requiring real-time personalization or user-specific content.
+**Recommendation:** Use Next.js ISR for content pages with a reasonable revalidation interval. Use `generateStaticParams` in the App Router or `getStaticPaths` in the Pages Router for known pages. Only use full SSR for pages requiring real-time personalization or user-specific content.
 
 ### Avoid caching personalized components
 **Severity:** Major

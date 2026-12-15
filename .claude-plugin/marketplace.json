@@ -11,8 +11,8 @@
       "name": "sitecoreai-skills",
       "source": "./",
       "displayName": "SitecoreAI Skills",
-      "description": "26 skills for SitecoreAI: XP migration playbooks, Page Design and Partial Design authoring, and project review audits across templates, content, presentation, Headless SXA, and the Content SDK rendering host.",
-      "version": "1.2.0",
+      "description": "Skills for SitecoreAI: XP migration playbooks, schema-aware article and Page Design authoring, Content SDK upgrades, deployment triage, and project review audits across templates, content, presentation and Headless SXA.",
+      "version": "1.3.0",
       "author": {
         "name": "Kevin Buckley"
       },

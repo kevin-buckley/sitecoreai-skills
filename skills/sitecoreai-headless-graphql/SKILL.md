@@ -18,6 +18,8 @@ metadata:
 
 # Headless GraphQL
 
+Before using Sitecore tools, follow `sitecoreai-tooling-router` for MarketingIQ-first routing and capability checks.
+
 Use this skill to audit GraphQL configuration and security in a SitecoreAI SXA Headless project.
 
 ## Checks

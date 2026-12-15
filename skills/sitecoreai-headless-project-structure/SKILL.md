@@ -18,6 +18,8 @@ metadata:
 
 # Headless Project Structure & Placeholders
 
+Before using Sitecore tools, follow `sitecoreai-tooling-router` for MarketingIQ-first routing and capability checks.
+
 Use this skill to audit the rendering host project structure and placeholder patterns in a SitecoreAI Content SDK project.
 
 ## Checks — Project Structure
